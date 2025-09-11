@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:r7_belajar_ngoding/Belajar/Pages/HomePages.dart';
+import 'package:r7_belajar_ngoding/Belajar/Pages/navbar.dart';
 
 void main() {
   runApp(Home());
@@ -10,6 +10,6 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: HomeOvo());
+    return MaterialApp(debugShowCheckedModeBanner: false, home: Navbar());
   }
 }

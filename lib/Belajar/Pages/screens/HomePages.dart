@@ -9,7 +9,6 @@ class HomeOvo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: null,
       body: SingleChildScrollView(
         scrollDirection: Axis.vertical,
         child: Column(
@@ -51,13 +50,13 @@ class HomeOvo extends StatelessWidget {
                 ],
               ),
             ),
-        
+
             const SizedBox(height: 30),
-        
+
             // Kotak OVO Cash
             Container(
               height: 170,
-              width: 350,
+              width: 380,
               decoration: BoxDecoration(
                 image: const DecorationImage(
                   image: AssetImage('assets/image.png'),
@@ -76,6 +75,7 @@ class HomeOvo extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 15),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     const SizedBox(height: 15),
                     const Text(
@@ -146,13 +146,15 @@ class HomeOvo extends StatelessWidget {
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
-        
+
                                     children: [
                                       Container(
                                         height: 18,
                                         width: 18,
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(9),
+                                          borderRadius: BorderRadius.circular(
+                                            9,
+                                          ),
                                           color: Colors.deepPurple,
                                         ),
                                         child: const Center(
@@ -189,27 +191,24 @@ class HomeOvo extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 20),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          loop("Top Up", Icons.add_circle),
-                          loop("Transfer", IconlyBold.send),
-                          loop("Tarik Tunai", IconlyBold.download),
-                          loop("History", IconlyBold.document),
-                        ],
-                      ),
+
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        loop("Top Up", Icons.add_circle),
+                        loop("Transfer", IconlyBold.send),
+                        loop("Tarik Tunai", IconlyBold.download),
+                        loop("History", IconlyBold.document),
+                      ],
                     ),
                   ],
                 ),
               ),
             ),
-        
+
             const SizedBox(height: 28),
             const Content(),
-            Container(height: 100,
-            width: double.infinity,)
           ],
         ),
       ),
@@ -217,13 +216,26 @@ class HomeOvo extends StatelessWidget {
   }
 
   Widget loop(String label, IconData data) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(data, color: Colors.white, size: 24),
-        const SizedBox(height: 4),
-        Text(label, style: const TextStyle(color: Colors.white, fontSize: 10)),
-      ],
+    return ElevatedButton(
+      onPressed: () {},
+      style: ElevatedButton.styleFrom(backgroundColor: Colors.transparent),
+
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(data, color: Colors.white, size: 24),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: const TextStyle(
+              fontFamily: "Poppins",
+              fontWeight: FontWeight.w500,
+              color: Colors.white,
+              fontSize: 12,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
